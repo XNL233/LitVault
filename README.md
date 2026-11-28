@@ -1,10 +1,14 @@
 # 文枢 · LitVault
 
+[![CI](https://github.com/XNL233/LitVault/actions/workflows/ci.yml/badge.svg)](https://github.com/XNL233/LitVault/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
+
 > 本地优先的科研文献知识库与 RAG 智能体：把散落的 PDF 文献，变成可检索、可对话、可溯源、可成稿的知识库。
 
 LitVault 是面向科研人员与小型团队的**私有化文档知识库**。上传 PDF / DOCX / TXT / Markdown 后，系统自动解析目录、按章节分块、生成结构化摘要与文献卡片；提供中英文混合检索、AI 联想、带页码引用的流式问答、多篇文献对比，以及可直接导出的卫健委项目申报书草稿。
 
-![](.\docs\img\1.png)
+![文枢 LitVault 概览页面：文献统计、入库状态与推荐问题](docs/images/dashboard.png)
 
 - **零外部依赖可运行**：没有 API Key 时自动进入演示模式（抽取式摘要 + 哈希向量），上传、检索、问答、导出的完整闭环仍可体验。
 - **模型可替换**：DeepSeek / OpenAI 兼容接口 / Ollama，问答模型与向量模型分别配置。
@@ -230,7 +234,7 @@ LitVault 默认按“本机单用户”设计，安全默认值如下：
 - 备份 ZIP 包含数据库（含用户、会话、设置），请按敏感文件管理。
 - 本项目不是等保/合规认证产品，正式上线前仍需渗透测试与安全评审。
 
-漏洞报告方式与支持版本见 [SECURITY.md](SECURITY.md)；完整威胁模型、已修复问题与残余风险见 [docs/security.md](docs/security.md)。
+漏洞报告方式与支持版本见 [.github/SECURITY.md](.github/SECURITY.md)；完整威胁模型、已修复问题与残余风险见 [docs/security.md](docs/security.md)。
 
 ---
 
@@ -307,14 +311,23 @@ KnowledgeBase/
 │  └─ routers/              # documents/search/chat/reports/settings/auth/admin...
 ├─ web/                     # Vue 3 前端（本地依赖，无需构建）
 ├─ tests/                   # pytest：解析、检索、SSE、导出、安全回归
-├─ scripts/                 # smoke.py / evaluate.py / verify_llm.py
-├─ docs/                    # 架构、API、部署、验收、安全
+├─ scripts/                 # 启动、冒烟、评测、模型验证、目录选择
+├─ docs/                    # 架构、API、部署、验收、安全、第三方许可
+│  ├─ images/               # 文档与 README 截图
+│  └─ README.md             # 文档索引
 ├─ deploy/                  # docker-compose.yml
+├─ .github/                 # CI、Issue/PR 模板、贡献与安全说明
 ├─ data/                    # 运行时数据（已 gitignore）
+├─ start.cmd                # Windows 一键启动
 ├─ .env.example
+├─ Dockerfile
 ├─ requirements.txt
+├─ CHANGELOG.md
+├─ LICENSE
 └─ README.md
 ```
+
+完整文档索引见 [docs/README.md](docs/README.md)。
 
 ---
 
@@ -379,6 +392,6 @@ data/
 
 ## 贡献与许可
 
-欢迎提交 Issue 与 Pull Request。开发环境、代码风格与提交约定见 [CONTRIBUTING.md](CONTRIBUTING.md)；安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要公开提交漏洞细节。
+欢迎提交 Issue 与 Pull Request。开发环境、代码风格与提交约定见 [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)；安全问题请按 [.github/SECURITY.md](.github/SECURITY.md) 私下报告，不要公开提交漏洞细节。
 
 本项目采用 [MIT License](LICENSE)。第三方依赖与前端 vendor 文件的许可见各自项目主页。
