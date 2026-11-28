@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile
+        run: python -m compileall -q app
+
+      - name: Run tests
+        env:
+          PYTHONPATH: .
+          LITVAULT_DATA_DIR: ${{ runner.temp }}/litvault-ci
+          AUTH_ENABLED: "false"
+          LLM_PROVIDER: mock
+          EMBEDDING_PROVIDER: hash
+        run: python -m pytest tests -q
+
+      - name: Check for accidental secrets
+        run: |
+          if git grep -nE 'sk-[A-Za-z0-9]{20,}|DEEPSEEK_API_KEY=[^[:space:]]+|BEGIN (RSA |EC )?PRIVATE KEY' -- . ':!*.md' ':!*.example'; then
+            echo "::error::发现疑似密钥，请移除后再提交"
+            exit 1
+          fi
+          echo "未发现疑似密钥"

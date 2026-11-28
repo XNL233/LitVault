@@ -1,0 +1,77 @@
+name: Bug 报告
+description: 报告可复现的缺陷
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先搜索是否已有同类 Issue。
+        安全问题请勿在此公开，按 [SECURITY.md](../SECURITY.md) 私下报告。
+  - type: input
+    id: version
+    attributes:
+      label: LitVault 版本
+      placeholder: "如 2.0.0（页面右下角或 /api/health 可查）"
+    validations:
+      required: true
+  - type: dropdown
+    id: deploy
+    attributes:
+      label: 部署方式
+      options:
+        - Windows start.cmd 本机
+        - Linux / macOS 手动启动
+        - Docker / Compose
+        - 反向代理 / 内网服务器
+    validations:
+      required: true
+  - type: dropdown
+    id: llm
+    attributes:
+      label: 模型模式
+      options:
+        - 演示模式（无 Key）
+        - DeepSeek
+        - OpenAI 兼容
+        - Ollama
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 请给出最小、可重复的操作序列
+      placeholder: |
+        1. 上传 …
+        2. 在检索页输入 …
+        3. 点击 …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+      description: 可附错误信息、截图或日志片段（请先脱敏）
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境与补充信息
+      placeholder: "操作系统、Python 版本、浏览器、是否开启认证等"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索过现有 Issue
+          required: true
+        - label: 我已移除日志与截图中的密钥、文献内容和内网地址
+          required: true

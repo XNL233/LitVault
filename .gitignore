@@ -1,0 +1,58 @@
+# 环境变量与密钥（只保留示例文件）
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# 本机数据目录与存储指针（包含数据库、原文、缓存、日志）
+data/
+data-*/
+.litvault-storage.json
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# 用户上传的文献与导出物
+files/
+pagecache/
+exports/
+samples/
+*.pdf
+!docs/**/*.pdf
+
+# 运行时与缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+node_modules/
+.uicheck/
+
+# 日志与临时文件
+*.log
+launcher.log
+*.tmp
+*.temp
+.upload-*
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 生成的技术方案/申报书等本地文档（如要随仓库发布，请先确认无敏感信息）
+docs/*.docx
+!docs/templates/*.docx
+
+pytest-of-*/
+.pytest_tmp/

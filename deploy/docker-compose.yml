@@ -1,0 +1,41 @@
+// 说明：默认只把端口发布到本机回环地址（127.0.0.1），避免同网段设备无认证访问文献库。
+// 如需局域网/内网服务器访问，请先阅读 docs/deployment.md 的「安全加固」：
+//   1) 把 ports 改成 "0.0.0.0:8862:8862" 或反向代理；
+//   2) 同时设置 AUTH_ENABLED=true、ADMIN_PASSWORD 与 LITVAULT_COOKIE_SECURE=true（HTTPS 时）；
+//   3) 在反向代理层配置 TLS、访问控制与审计。
+services:
+  litvault:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: litvault:2.0.0
+    container_name: litvault
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8862:8862"
+    environment:
+      LITVAULT_DATA_DIR: /data
+      LITVAULT_HOST: 0.0.0.0
+      LITVAULT_PORT: "8862"
+      # 单机本机访问可保持 false；一旦端口对局域网开放，必须改为 true 并设置强口令。
+      AUTH_ENABLED: "false"
+      ADMIN_PASSWORD: ""
+      LITVAULT_COOKIE_SECURE: "false"
+      LITVAULT_TRUST_PROXY: "false"
+      MAX_UPLOAD_MB: "200"
+      # DEEPSEEK_API_KEY: "sk-xxxx"
+      # LLM_MODEL: "deepseek-flash"
+      # LLM_PROVIDER: "ollama"
+      # LLM_BASE_URL: "http://host.docker.internal:11434"
+      # LLM_MODEL: "qwen2.5:7b"
+    volumes:
+      - litvault-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8862/api/health', timeout=4).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  litvault-data:

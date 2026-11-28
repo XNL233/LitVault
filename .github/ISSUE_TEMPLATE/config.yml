@@ -1,0 +1,3 @@
+# 仅允许通过 Issue 模板提交，避免遗漏复现信息。
+# 安全问题请按 SECURITY.md 使用 GitHub 私密漏洞报告，不要公开提交。
+blank_issues_enabled: false
