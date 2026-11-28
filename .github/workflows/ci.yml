@@ -43,7 +43,7 @@ jobs:
 
       - name: Check for accidental secrets
         run: |
-          if git grep -nE 'sk-[A-Za-z0-9]{20,}|DEEPSEEK_API_KEY=[^[:space:]]+|BEGIN (RSA |EC )?PRIVATE KEY' -- . ':!*.md' ':!*.example'; then
+          if git grep -nE 'sk-[A-Za-z0-9]{20,}|DEEPSEEK_API_KEY=[^[:space:]]+|BEGIN (RSA |EC )?PRIVATE KEY' -- . ':!*.md' ':!*.example' ':!.github/workflows/ci.yml'; then
             echo "::error::发现疑似密钥，请移除后再提交"
             exit 1
           fi
