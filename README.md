@@ -8,7 +8,9 @@
 
 LitVault 是面向科研人员与小型团队的**私有化文档知识库**。上传 PDF / DOCX / TXT / Markdown 后，系统自动解析目录、按章节分块、生成结构化摘要与文献卡片；提供中英文混合检索、AI 联想、带页码引用的流式问答、多篇文献对比，以及可直接导出的卫健委项目申报书草稿。
 
-![文枢 LitVault 概览页面：文献统计、入库状态与推荐问题](docs/images/dashboard.png)
+[![文枢 LitVault 概览页面：文献统计、入库状态与推荐问题](docs/images/dashboard.png)](docs/images/dashboard.png)
+
+> 截图基于 3840×2160（4K）分辨率采集，点击图片可查看原图。
 
 - **零外部依赖可运行**：没有 API Key 时自动进入演示模式（抽取式摘要 + 哈希向量），上传、检索、问答、导出的完整闭环仍可体验。
 - **模型可替换**：DeepSeek / OpenAI 兼容接口 / Ollama，问答模型与向量模型分别配置。
